@@ -648,7 +648,7 @@ sfm_a=($*)
 bmr(){
 bmr_a=($@)
 	[[ ! -f $bmr_db ]] && return 1 #return when the db file doesn't exists
-	
+
 	## Data
 	log_hist=($(cat $bmr_db))
 	line=($(grep -- "${bmr_a[1]} ${bmr_a[2]}" $bmr_db))
@@ -663,6 +663,9 @@ bmr_a=($@)
 
 	## Helper
 	[[ $1 = "-h" ]] && $prt "$(output -T "$name_upper Register")
+
+$(output -t "Syntax")
+  bmr -rg @keyname value1 value2 ...
 
 $(output -t "Commands")
   -rg : Register a line. Use “-rgt” instead to instert a timestamp.
@@ -683,7 +686,8 @@ $(output -t "Data Types")
   -e : Error.
 
 $(output -t "Using other database")
-  You can thange the database declaring the “db=yourdbfile” variable in the first argument."
+  You can thange the database declaring the “db=yourdbfile” variable in the first argument.
+  $(output -m 'Ex:') bmr db=~/my-db args..."
 
 	## Handy shortcuts
 	case $1 in
@@ -1129,7 +1133,7 @@ cook(){
 	[[ -e @homefs ]] && homefs_dirs=($(ls -a @homefs/ ))
 	[[ -e @usersfs ]] && usersfs_dirs=($(ls -a @usersfs/ ))
 	[[ -e @rootfs ]] && bnd_rootfs_dirs=($(ls -a @rootfs/ ))
-	
+
 	## Packages installation
 	[[ -f packages || -f flatpaks ]] && output -hT "System packages setup | “$bnd_name”" && pkg_install
 
