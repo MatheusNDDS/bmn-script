@@ -1130,9 +1130,7 @@ cook(){
 	bndid=$1
 	cd $bndid/
 	users=('/root' '/etc/skel' $(for udr in $(ls /home) ; do $prt "/home/$udr" ; done))
-	[[ -e @homefs ]] && homefs_dirs=($(ls -a @homefs/ ))
 	[[ -e @usersfs ]] && usersfs_dirs=($(ls -a @usersfs/ ))
-	[[ -e @rootfs ]] && bnd_rootfs_dirs=($(ls -a @rootfs/ ))
 
 	## Packages installation
 	[[ -f packages || -f flatpaks ]] && output -hT "System packages setup | “$bnd_name”" && pkg_install
@@ -1176,7 +1174,7 @@ cook(){
 		ls -a \@usersfs
 		for user in ${users[@]}
 		do
-			if [[ $user = "/home/"* ]] ##&& $cho md:md -R $(echo $h/.* $h/* | sed s/$(echo $lc_dir | sed s/'\/'/'\\\/'/g)//)
+			if [[ $user = "/home/"* ]]
 			then
 				for i in ${usersfs_dirs[@]:2}
 				do
