@@ -536,7 +536,18 @@ pma_a=($*)
 	#command builder
 	case "${pma_a[0]}" in
 	'-h')
-		$prt "$(output -T "$name_upper Package Manager Abstractor")\n$(output -d "suported" ${!pm_l[@]})\n\n$(output -t "Commands")\n  -i : Install package.\n  -r : Remove package.\n  -l : List instaled.\n  -s : Search in repository.\n\n$(output -t "“yes” command support")\n  Standard: “pma -i pkgs... \033[01;36m-y\033[00m”.\n  In-argument: “pma -i\033[01;36my\033[00m pkgs...”"
+		$prt "$(output -T "$name_upper Package Manager Abstractor")
+$(output -d "suported" ${!pm_l[@]})
+
+$(output -t "Commands")
+	-i : Install package.
+	-r : Remove package.
+	-l : List instaled.
+	-s : Search in repository.
+
+$(output -t "“yes” command support")
+	Post-argument: “pma -i pkgs... \033[01;36m-y\033[00m”.
+	In-argument: “pma -i\033[01;36my\033[00m pkgs...”"
 	;;
 	'-qpm')
 		bin_dirs=($(echo $PATH | tr ':' ' '))
@@ -553,23 +564,28 @@ pma_a=($*)
 		done
 	;;
 	'-i')
-		[[ -z "${pm_i[$pm]}" ]] && return 1 || [[ "${pm_i[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
+		# [[ -z "${pm_i[$pm]}" ]] && return 1
+		[[ "${pm_i[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_i[$pm_target]} $pkgs $pm_yes
 	;;
 	'-r')
-		[[ -z "${pm_r[$pm]}" ]] && return 1 || [[ "${pm_r[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
+		# [[ -z "${pm_r[$pm]}" ]] && return 1
+		[[ "${pm_r[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_r[$pm_target]} $pkgs $pm_yes
 	;;
 	'-l')
-		[[ -z "${pm_l[$pm]}" ]] && return 1 || [[ "${pm_l[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
+		# [[ -z "${pm_l[$pm]}" ]] && return 1
+		[[ "${pm_l[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_l[$pm_target]}
 	;;
 	'-s')
-		[[ -z "${pm_s[$pm]}" ]] && return 1 || [[ "${pm_s[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
+		# [[ -z "${pm_s[$pm]}" ]] && return 1
+		[[ "${pm_s[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_s[$pm_target]} $pkgs
 	;;
 	'-u')
-		[[ -z "${pm_u[$pm]}" ]] && return 1 || [[ "${pm_u[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
+		# [[ -z "${pm_u[$pm]}" ]] && return 1
+		[[ "${pm_u[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_u[$pm_target]} $pm_yes
 		[[ -z ${pm_g[$pm_target]} || ${pm_g[$pm_target]} != 0 ]] && $r $pm ${pm_g[$pm_target]} $pm_yes
 	;;
