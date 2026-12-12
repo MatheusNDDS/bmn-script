@@ -564,27 +564,22 @@ $(output -t "“yes” command support")
 		done
 	;;
 	'-i')
-		# [[ -z "${pm_i[$pm]}" ]] && return 1
 		[[ "${pm_i[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_i[$pm_target]} $pkgs $pm_yes
 	;;
 	'-r')
-		# [[ -z "${pm_r[$pm]}" ]] && return 1
 		[[ "${pm_r[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_r[$pm_target]} $pkgs $pm_yes
 	;;
 	'-l')
-		# [[ -z "${pm_l[$pm]}" ]] && return 1
 		[[ "${pm_l[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_l[$pm_target]}
 	;;
 	'-s')
-		# [[ -z "${pm_s[$pm]}" ]] && return 1
 		[[ "${pm_s[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_s[$pm_target]} $pkgs
 	;;
 	'-u')
-		# [[ -z "${pm_u[$pm]}" ]] && return 1
 		[[ "${pm_u[$pm]}" = "@" ]] && pm_target='apt' || pm_target=$pm
 		$r $pm ${pm_u[$pm_target]} $pm_yes
 		[[ -z ${pm_g[$pm_target]} || ${pm_g[$pm_target]} != 0 ]] && $r $pm ${pm_g[$pm_target]} $pm_yes
